@@ -24,7 +24,6 @@ dependencies {
 
 	implementation fileTree(dir: "../libs", include: ["*.jar"])
 
-	compileOnly "curse.maven:jade-324717:8892530"
-	// WTHIT has not been updated to 26.3 yet, check compatibility later.
-	compileOnly "curse.maven:wthit-440979:8512440"
+	compileOnly "curse.maven:jade-324717:10139971"
+	compileOnly "curse.maven:wthit-440979:10095350"
 }

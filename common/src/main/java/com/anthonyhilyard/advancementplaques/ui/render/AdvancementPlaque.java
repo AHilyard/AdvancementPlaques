@@ -9,14 +9,14 @@ import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.gui.components.toasts.AdvancementToast;
 import net.minecraft.client.gui.components.toasts.Toast.Visibility;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Util;
 import org.joml.Matrix3x2fStack;
@@ -100,7 +100,7 @@ public class AdvancementPlaque
 			};
 
 			// Draw the plaque background.
-			graphics.blit(RenderPipelines.GUI_TEXTURED, AdvancementPlaques.TEXTURE_PLAQUES,
+			graphics.blit(GuiPipeline.TEXTURED, AdvancementPlaques.TEXTURE_PLAQUES,
 					-1, -1, 0, height() * frameOffset, width(), height(),
 					width(), height(), 256, 256, ARGB.white(alpha));
 
@@ -152,13 +152,13 @@ public class AdvancementPlaque
 			graphics.pose().pushMatrix();
 			if (displayInfo.type() == AdvancementType.CHALLENGE)
 			{
-				graphics.blit(RenderPipelines.GUI_TEXTURED, AdvancementPlaques.TEXTURE_PLAQUE_EFFECTS,
+				graphics.blit(GuiPipeline.TEXTURED, AdvancementPlaques.TEXTURE_PLAQUE_EFFECTS,
 						-16, -16, 0, height() + 32, width() + 32, height() + 32,
 						width() + 32, height() + 32, 512, 512, effectColor);
 			}
 			else
 			{
-				graphics.blit(RenderPipelines.GUI_TEXTURED, AdvancementPlaques.TEXTURE_PLAQUE_EFFECTS,
+				graphics.blit(GuiPipeline.TEXTURED, AdvancementPlaques.TEXTURE_PLAQUE_EFFECTS,
 						-16, -16, 0, 0, width() + 32, height() + 32,
 						width() + 32, height() + 32, 512, 512, effectColor);
 			}
@@ -181,11 +181,11 @@ public class AdvancementPlaque
 				{
 					case TASK -> {
 						if (config.taskVolume.get() > 0.0)
-							mc.getSoundManager().play(SimpleSoundInstance.forUI(AdvancementPlaques.TASK_COMPLETE, 1.0f, config.taskVolume.get().floatValue()));
+							mc.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(AdvancementPlaques.TASK_COMPLETE), 1.0f, config.taskVolume.get().floatValue()));
 					}
 					case GOAL -> {
 						if (config.goalVolume.get() > 0.0)
-							mc.getSoundManager().play(SimpleSoundInstance.forUI(AdvancementPlaques.GOAL_COMPLETE, 1.0f, config.goalVolume.get().floatValue()));
+							mc.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(AdvancementPlaques.GOAL_COMPLETE), 1.0f, config.goalVolume.get().floatValue()));
 					}
 					case CHALLENGE -> {
 						if (config.challengeVolume.get() > 0.0)
@@ -242,7 +242,7 @@ public class AdvancementPlaque
 
 	private float getVisibility(long currentTime)
 	{
-		float f = Mth.clamp((float)(currentTime - animationTime) / 200.0f, 0.0f, 1.0f);
+		float f = Math.clamp((float)(currentTime - animationTime) / 200.0f, 0.0f, 1.0f);
 		f = f * f;
 		return visibility == Visibility.HIDE ? 1.0f - f : f;
 	}
