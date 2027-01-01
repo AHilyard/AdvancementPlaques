@@ -5,7 +5,6 @@ import com.anthonyhilyard.advancementplaques.client.AdvancementPlaquesClient;
 
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.listener.Priority;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
@@ -20,8 +19,6 @@ public class AdvancementPlaquesForgeClient
 	public static void onConstructMod(final FMLConstructModEvent event)
 	{
 		AdvancementPlaques.init();
-
-		MinecraftForge.EVENT_BUS.register(AdvancementPlaquesForgeClient.class);
 	}
 
 	@SubscribeEvent(priority = Priority.LOWEST)
